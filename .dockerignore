@@ -1,0 +1,25 @@
+# secrets: the .npmrc is passed as build secret, the .env at runtime
+.env*
+.npmrc
+
+# rebuilt inside the image
+node_modules
+.next
+out
+
+# runtime data, filled by the flush
+cache
+assets/cache
+temp
+
+# repository and editor files
+.git
+.github
+.husky
+.cursor
+.vscode
+.DS_Store
+*.log
+*.tsbuildinfo
+Dockerfile
+.dockerignore

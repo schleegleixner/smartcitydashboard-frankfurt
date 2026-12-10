@@ -1,0 +1,131 @@
+@import 'tailwindcss';
+
+/* Theme stays in the JS config, because utils/colors.ts reads the palette from it */
+@config '../tailwind.config.js';
+
+/* v3 replaced the default screens, so drop v4's defaults (e.g. sm) and use only the config's screens */
+@theme {
+  --breakpoint-*: initial;
+}
+
+/*
+  Tailwind 4 compat: v3 defaulted borders to gray-200, placeholders to gray-400
+  and buttons to a pointer cursor.
+  Keep the v3 look until the templates set these explicitly.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--color-gray-400);
+  }
+
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@utility font-clean {
+  font-family: Arial, sans-serif;
+}
+
+@utility rounded-intangible {
+  border-radius: 2px;
+}
+
+/* https://dev.to/derick1530/how-to-create-scrollable-element-in-tailwind-without-a-scrollbar-4mbd */
+@utility no-scrollbar {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+
+  /* Hide scrollbar for Chrome, Safari and Opera */
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* https://css-tricks.com/almanac/properties/c/column-fill/ */
+@utility column-fill-auto {
+  column-fill: auto;
+}
+
+@layer utilities {
+  html,
+  body {
+    padding: 0;
+    margin: 0;
+  }
+
+  :where(button, [type='button'], [type='submit'], a, [role='button']) {
+    @apply focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-4 focus-visible:ring-offset-white focus-visible:outline-hidden;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 20px;
+  }
+
+  ::-webkit-scrollbar-track {
+    border-radius: 3px;
+    background: #fff;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgb(23, 52, 85);
+    border-radius: 100vh;
+    border: 2px solid #fff;
+
+    &:hover {
+      background-color: rgb(23, 52, 85);
+    }
+  }
+
+  .markdown,
+  .block {
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      @apply mt-8 mb-4;
+      @apply text-primary;
+    }
+
+    h1:first-child,
+    h2:first-child,
+    h3:first-child,
+    h4:first-child,
+    h5:first-child,
+    h6:first-child {
+      @apply mt-0;
+    }
+
+    .text-white {
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        color: #fff;
+      }
+    }
+
+    p {
+      @apply mb-4;
+    }
+
+    p:last-child {
+      @apply mb-0;
+    }
+  }
+}
